@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Revo - Admin Dashboard</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1A1A1A;
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('revo 3.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+    header { background-color: rgba(26, 26, 26, 0.95); padding: 15px 40px; border-bottom: 4px solid #14532D; display: flex; align-items: center; gap: 20px; }
+    .header-logo { width: 90px; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+    .header-text { display: flex; flex-direction: column; }
+    header h1 { color: #FFFFFF; margin: 0; font-size: 26px; }
+    header p { color: #2E9E5B; margin: 5px 0 0 0; font-size: 14px; font-weight: bold; }
+    nav.tabs { background-color: rgba(20, 83, 45, 0.95); display: flex; padding: 0 40px; }
+    nav.tabs button { background: none; border: none; color: #D9E8DE; padding: 15px 20px; font-size: 15px; cursor: pointer; transition: 0.3s; }
+    nav.tabs button:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.1); }
+    nav.tabs button.active { color: #FFFFFF; border-bottom: 3px solid #FFFFFF; font-weight: bold; }
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .tabContent { display: none; }
+    .tabContent.active { display: block; }
+    .card { background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); padding: 25px; margin-bottom: 30px; border: 1px solid rgba(221, 221, 221, 0.5); border-top: 3px solid #14532D; border-radius: 8px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+    .card h2 { margin-top: 0; font-size: 20px; color: #1A1A1A; border-bottom: 2px solid #14532D; padding-bottom: 10px; }
+    .field-title { margin-top: 15px; margin-bottom: 5px; font-weight: bold; font-size: 14px; color: #1A1A1A; }
+    input[type="text"], input[type="number"], input[type="email"], input[type="date"], textarea, select { width: 100%; padding: 8px; border: 1px solid #BBBBBB; box-sizing: border-box; font-size: 14px; background-color: rgba(255, 255, 255, 0.9); border-radius: 4px; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #14532D; box-shadow: 0 0 5px rgba(20, 83, 45, 0.3); }
+    textarea { resize: vertical; min-height: 70px; }
+    #imagePreview { margin-top: 10px; max-width: 150px; max-height: 150px; display: none; border: 1px solid #BBBBBB; border-radius: 4px; }
+    .btn { margin-top: 20px; padding: 10px 25px; background-color: #14532D; color: #FFFFFF; border: none; cursor: pointer; font-size: 15px; font-weight: bold; border-radius: 4px; transition: 0.3s; }
+    .btn:hover { background-color: #0F3D2E; }
+    .btn-cancel { background-color: #1A1A1A; color: #FFFFFF; margin-right: 10px; }
+    .btn-cancel:hover { background-color: #333333; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid rgba(221, 221, 221, 0.7); padding: 10px; text-align: right; font-size: 14px; }
+    th { background-color: rgba(26, 26, 26, 0.95); color: #FFFFFF; }
+    tr { background-color: rgba(255, 255, 255, 0.6); }
+    tr:nth-child(even) td { background-color: rgba(245, 247, 246, 0.8); }
+    td img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+    .action-btn { padding: 5px 10px; border: none; cursor: pointer; color: #FFFFFF; font-size: 12px; margin: 2px; border-radius: 3px; }
+    .edit-btn { background-color: #14532D; } .edit-btn:hover { background-color: #0F3D2E; }
+    .delete-btn { background-color: #1A1A1A; } .delete-btn:hover { background-color: #333333; }
+    .block-btn { background-color: #2E9E5B; } .block-btn:hover { background-color: #14532D; }
+    .status-select { padding: 5px; font-size: 12px; border: 1px solid #BBBBBB; }
+    #emptyMsg, .emptyMsg { text-align: center; color: #555; padding: 20px; font-weight: bold; }
+    .stats-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 200px; background-color: rgba(26, 26, 26, 0.85); backdrop-filter: blur(4px); color: #FFFFFF; padding: 20px; text-align: center; border-top: 4px solid #2E9E5B; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .stat-card .stat-value { font-size: 28px; font-weight: bold; margin-bottom: 5px; color: #2E9E5B; }
+    .stat-card .stat-label { font-size: 14px; color: #CCCCCC; }
+    .status-pending { color: #1A1A1A; font-weight: bold; }
+    .status-shipped { color: #333333; font-weight: bold; }
+    .status-delivered { color: #14532D; font-weight: bold; }
+    .status-cancelled { color: #1A1A1A; font-weight: bold; text-decoration: line-through; }
+    .status-active { color: #14532D; font-weight: bold; }
+    .status-blocked { color: #1A1A1A; font-weight: bold; text-decoration: line-through; }
+</style>
+</head>
+<body>
+<header>
+    <img src="logo.jpeg" alt="Revo Logo" class="header-logo">
+    <div class="header-text">
+        <h1>Revo - Online Clothing Store</h1>  
+        <p>Admin Dashboard</p>
+    </div>
+</header>
+<nav class="tabs">
+    <button class="tabBtn active" onclick="showTab('dashboard', this)">Dashboard</button>
+    <button class="tabBtn" onclick="showTab('products', this)">Products</button>
+    <button class="tabBtn" onclick="showTab('orders', this)">Orders</button>
+    <button class="tabBtn" onclick="showTab('users', this)">Users</button>
+</nav>
+<div class="container">
+    <div id="dashboard" class="tabContent active">
+        <div class="card">
+            <h2>Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="statProducts">0</div><div class="stat-label">Total Products</div></div>
+                <div class="stat-card"><div class="stat-value" id="statOrders">0</div><div class="stat-label">Total Orders</div></div>
+                <div class="stat-card"><div class="stat-value" id="statUsers">0</div><div class="stat-label">Total Users</div></div>
+                <div class="stat-card"><div class="stat-value" id="statProfit">0 EGP</div><div class="stat-label">Total Profit</div></div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Order Status Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="statPending">0</div><div class="stat-label">In Progress</div></div>
+                <div class="stat-card"><div class="stat-value" id="statShipped">0</div><div class="stat-label">Shipped</div></div>
+                <div class="stat-card"><div class="stat-value" id="statDelivered">0</div><div class="stat-label">Delivered</div></div>
+                <div class="stat-card"><div class="stat-value" id="statCancelled">0</div><div class="stat-label">Cancelled</div></div>
+            </div>
+        </div>
+    </div>
+    <div id="products" class="tabContent">
+        <div class="card">
+            <h2 id="formTitle">Add New Product</h2>
+            <form id="productForm">
+                <p class="field-title"><b>Product Name</b></p>
+                <input type="text" id="productName" required>
+                <p class="field-title"><b>Price (EGP)</b></p>
+                <input type="number" id="productPrice" min="0" required>
+                <p class="field-title"><b>Category</b></p>
+                <select id="productCategory">
+                    <option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option><option value="accessories">Accessories</option>
+                </select>
+                <p class="field-title"><b>Available Quantity</b></p>
+                <input type="number" id="productStock" min="0" required>
+                <p class="field-title"><b>Product Description</b></p>
+                <textarea id="productDesc" required></textarea>
+                <p class="field-title"><b>Product Image</b></p>
+                <input type="file" id="productImage" accept="image/*">
+                <img id="imagePreview" src="" alt="Image Preview">
+                <br>
+                <button type="submit" class="btn" id="submitBtn">Add Product</button>
+                <button type="button" class="btn btn-cancel" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>Current Products</h2>
+            <table>
+                <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Quantity</th><th>Actions</th></tr></thead>
+                <tbody id="productsBody"></tbody>
+            </table>
+            <p id="emptyProductsMsg" class="emptyMsg" style="display:none;">No products available yet.</p>
+        </div>
+    </div>
+    <div id="orders" class="tabContent">
+        <div class="card">
+            <h2>All Orders</h2>
+            <table>
+                <thead><tr><th>Order No.</th><th>Customer</th><th>Products</th><th>Total</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="ordersBody"></tbody>
+            </table>
+            <p id="emptyOrdersMsg" class="emptyMsg" style="display:none;">No orders available yet.</p>
+        </div>
+    </div>
+    <div id="users" class="tabContent">
+        <div class="card">
+            <h2>All Users</h2>
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Join Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="usersBody"></tbody>
+            </table>
+            <p id="emptyUsersMsg" class="emptyMsg" style="display:none;">No users available yet.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    var currentImageData = "";
+    var editingId = null;
+
+    function showTab(tabId, btn) {
+        var tabs = document.getElementsByClassName("tabContent");
+        for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+        document.getElementById(tabId).classList.add("active");
+        var buttons = document.getElementsByClassName("tabBtn");
+        for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove("active");
+        btn.classList.add("active");
+        if (tabId === "dashboard") updateDashboard();
+    }
+
+    window.onload = function () { displayProducts(); displayOrders(); displayUsers(); updateDashboard(); };
+
+    function loadProducts() { return JSON.parse(localStorage.getItem("revoProducts")) || []; }
+    function saveProducts(products) { localStorage.setItem("revoProducts", JSON.stringify(products)); }
+
+    document.getElementById("productImage").addEventListener("change", function (event) {
+        var file = event.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            currentImageData = e.target.result;
+            var preview = document.getElementById("imagePreview");
+            preview.src = currentImageData; preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById("productForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("productName").value, price = document.getElementById("productPrice").value;
+        var category = document.getElementById("productCategory").value, stock = document.getElementById("productStock").value, desc = document.getElementById("productDesc").value;
+
+        if (currentImageData === "" && editingId === null) { alert("Please choose a product image."); return; }
+        var products = loadProducts();
+
+        if (editingId === null) {
+            products.push({ id: Date.now(), name: name, price: price, category: category, stock: stock, description: desc, image: currentImageData });
+        } else {
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].id === editingId) {
+                    products[i].name = name; products[i].price = price; products[i].category = category; products[i].stock = stock; products[i].description = desc;
+                    if (currentImageData !== "") products[i].image = currentImageData;
+                    break;
+                }
+            }
+            editingId = null; document.getElementById("submitBtn").innerHTML = "Add Product"; document.getElementById("formTitle").innerHTML = "Add New Product"; document.getElementById("cancelEditBtn").style.display = "none";
+        }
+        saveProducts(products); resetForm(); displayProducts(); updateDashboard();
+    });
+
+    function resetForm() { document.getElementById("productForm").reset(); document.getElementById("imagePreview").style.display = "none"; document.getElementById("imagePreview").src = ""; currentImageData = ""; }
+
+    function displayProducts() {
+        var products = loadProducts(), tbody = document.getElementById("productsBody"), emptyMsg = document.getElementById("emptyProductsMsg");
+        tbody.innerHTML = "";
+        if (products.length === 0) { emptyMsg.style.display = "block"; return; } else { emptyMsg.style.display = "none"; }
+        for (var i = 0; i < products.length; i++) {
+            var p = products[i];
+            tbody.innerHTML += "<tr><td><img src='" + p.image + "'></td><td>" + p.name + "</td><td>" + p.price + " EGP</td><td>" + p.category + "</td><td>" + p.stock + "</td><td><button class='action-btn edit-btn' onclick='editProduct(" + p.id + ")'>Edit</button><button class='action-btn delete-btn' onclick='deleteProduct(" + p.id + ")'>Delete</button></td></tr>";
+        }
+    }
+
+    function editProduct(id) {
+        var products = loadProducts();
+        for (var i = 0; i < products.length; i++) {
+            if (products[i].id === id) {
+                document.getElementById("productName").value = products[i].name; document.getElementById("productPrice").value = products[i].price; document.getElementById("productCategory").value = products[i].category; document.getElementById("productStock").value = products[i].stock; document.getElementById("productDesc").value = products[i].description;
+                document.getElementById("imagePreview").src = products[i].image; document.getElementById("imagePreview").style.display = "block";
+                editingId = id; currentImageData = ""; document.getElementById("submitBtn").innerHTML = "Save Changes"; document.getElementById("formTitle").innerHTML = "Edit Product"; document.getElementById("cancelEditBtn").style.display = "inline-block"; window.scrollTo(0, 0); break;
+            }
+        }
+    }
+    document.getElementById("cancelEditBtn").addEventListener("click", function () { editingId = null; resetForm(); document.getElementById("submitBtn").innerHTML = "Add Product"; document.getElementById("formTitle").innerHTML = "Add New Product"; document.getElementById("cancelEditBtn").style.display = "none"; });
+    function deleteProduct(id) { if(confirm("Delete this product?")) { saveProducts(loadProducts().filter(p => p.id !== id)); displayProducts(); updateDashboard(); } }
+
+    function loadOrders() { return JSON.parse(localStorage.getItem("revoOrders")) || []; }
+    function saveOrders(orders) { localStorage.setItem("revoOrders", JSON.stringify(orders)); }
+
+    function displayOrders() {
+        var orders = loadOrders(), tbody = document.getElementById("ordersBody"), emptyMsg = document.getElementById("emptyOrdersMsg");
+        tbody.innerHTML = "";
+        if (orders.length === 0) { emptyMsg.style.display = "block"; return; } else { emptyMsg.style.display = "none"; }
+        for (var i = 0; i < orders.length; i++) {
+            var o = orders[i];
+            tbody.innerHTML += "<tr><td>#" + o.id + "</td><td>" + o.customerName + "</td><td>" + o.items + "</td><td>" + o.total + " EGP</td><td>" + o.date + "</td><td><select class='status-select' onchange='updateOrderStatus(" + o.id + ", this.value)'><option value='pending'" + (o.status === 'pending' ? ' selected' : '') + ">In Progress</option><option value='shipped'" + (o.status === 'shipped' ? ' selected' : '') + ">Shipped</option><option value='delivered'" + (o.status === 'delivered' ? ' selected' : '') + ">Delivered</option><option value='cancelled'" + (o.status === 'cancelled' ? ' selected' : '') + ">Cancelled</option></select></td><td><button class='action-btn delete-btn' onclick='deleteOrder(" + o.id + ")'>Delete</button></td></tr>";
+        }
+    }
+
+    function updateOrderStatus(id, newStatus) { var orders = loadOrders(); for(var i=0; i<orders.length; i++){ if(orders[i].id === id) orders[i].status = newStatus; } saveOrders(orders); updateDashboard(); }
+    function deleteOrder(id) { if(confirm("Delete this order?")) { saveOrders(loadOrders().filter(o => o.id !== id)); displayOrders(); updateDashboard(); } }
+
+    function loadUsers() { return JSON.parse(localStorage.getItem("revoUsers")) || []; }
+    function saveUsers(users) { localStorage.setItem("revoUsers", JSON.stringify(users)); }
+
+    function displayUsers() {
+        var users = loadUsers(), tbody = document.getElementById("usersBody"), emptyMsg = document.getElementById("emptyUsersMsg");
+        tbody.innerHTML = "";
+        if (users.length === 0) { emptyMsg.style.display = "block"; return; } else { emptyMsg.style.display = "none"; }
+        for (var i = 0; i < users.length; i++) {
+            var u = users[i], statusClass = u.status === 'active' ? 'status-active' : 'status-blocked', blockBtnText = u.status === 'active' ? 'Block' : 'Activate';
+            tbody.innerHTML += "<tr><td>" + u.name + "</td><td>" + u.email + "</td><td>" + u.phone + "</td><td>" + u.joinDate + "</td><td class='" + statusClass + "'>" + (u.status === 'active' ? 'Active' : 'Blocked') + "</td><td><button class='action-btn block-btn' onclick='toggleUserStatus(" + u.id + ")'>" + blockBtnText + "</button><button class='action-btn delete-btn' onclick='deleteUser(" + u.id + ")'>Delete</button></td></tr>";
+        }
+    }
+
+    function toggleUserStatus(id) { var users = loadUsers(); for(var i=0; i<users.length; i++){ if(users[i].id === id) users[i].status = users[i].status === 'active' ? 'blocked' : 'active'; } saveUsers(users); displayUsers(); }
+    function deleteUser(id) { if(confirm("Delete this user?")) { saveUsers(loadUsers().filter(u => u.id !== id)); displayUsers(); updateDashboard(); } }
+
+    function updateDashboard() {
+        var orders = loadOrders();
+        document.getElementById("statProducts").innerHTML = loadProducts().length; document.getElementById("statOrders").innerHTML = orders.length; document.getElementById("statUsers").innerHTML = loadUsers().length;
+        var totalProfit = 0, pending = 0, shipped = 0, delivered = 0, cancelled = 0;
+        orders.forEach(o => { if(o.status === 'cancelled') cancelled++; else if(o.status === 'pending') pending++; else if(o.status === 'shipped') shipped++; else if(o.status === 'delivered') { delivered++; totalProfit += Number(o.total); } });
+        document.getElementById("statProfit").innerHTML = totalProfit + " EGP"; document.getElementById("statPending").innerHTML = pending; document.getElementById("statShipped").innerHTML = shipped; document.getElementById("statDelivered").innerHTML = delivered; document.getElementById("statCancelled").innerHTML = cancelled;
+    }
+</script>
+</body>
+</html>

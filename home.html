@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      body { margin: 0; font-family: sans-serif;}
+      .toppage { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; }
+      input[type="button"] { background-color: transparent; color: #529370; border: none; padding: 6px; font-weight: bold; cursor: pointer; }
+      input[type="button"]:hover { color: #ffffff; }
+      .hero-img { width: 100%; max-height: 600px; object-fit: cover; }
+      .welcome-text { color: #ffffff; font-size: 18px; text-align: center; margin: 20px 0; }
+      .welcome-text span { color: #529370; font-weight: bold; }
+      .section-title { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 25px 0; }
+      .lines { flex: 1; max-width: 200px; height: 5px; border-top: 3px solid #529370; border-bottom: 3px solid #529370; }
+      .section-title h3 { font-size: 20px; color: #529370; margin: 0; letter-spacing: 1px; }
+      .collections-container { display: flex; justify-content: center; gap: 15px; padding: 10px; }
+      .collection { position: relative; width: 45%; max-width: 300px; overflow: hidden; border-radius: 8px; border: 2px solid #529370; cursor: pointer; }
+      .collection img { width: 100%; display: block; transition: transform 0.3s ease; }
+      .collection:hover img { transform: scale(1.05); }
+      .text { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0, 0, 0, 0.85); color: #ffffff; text-align: center; padding: 12px 5px; opacity: 0; transform: translateY(100%); transition: all 0.3s ease; }
+      .collection:hover .text { opacity: 1; transform: translateY(0); }
+      .text h2 { margin: 0; font-size: 14px; color: #529370; }
+      .text p { margin: 4px 0; font-size: 10px; color: #ffffff; }
+      .text button { background: #529370; color: #000000; border: none; padding: 4px 10px; font-size: 10px; font-weight: bold; border-radius: 3px; cursor: pointer; }
+      .slogan { color: #529370; text-align: center; font-size: 16px; margin: 20px 0; }
+      footer { background-color: #000000; color: #ffffff; text-align: center; padding: 15px; font-size: 13px; margin-top: 30px; border-top: 1px solid #529370; }
+      footer h5 { margin: 0; font-weight: normal; color: #529370; }
+      a.nav-link { color: #a0a0a0; font-size: 13px; font-weight: 600; margin-left: 20px; letter-spacing: 1px; transition: color 0.3s ease; text-decoration: none;}
+      a.nav-link:hover, a.nav-link.active { color: #78be68; }
+      .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #78be68; text-decoration: none;}
+      table.navbar { width: 100%; background-color: #121816; border-bottom: 2px solid #1f2a26; padding: 15px 40px; text-decoration: none; }
+    </style>
+</head>
+<body bgcolor="#000000">
+
+    <table class="navbar">
+        <tr>
+            <td align="left">
+                <a href="#" class="logo">REVO 90s</a>
+            </td>
+            <td align="right" id="navContainer">
+                <a href="home.html" class="nav-link active">HOME</a>
+                <a href="shop.html" class="nav-link">SHOP</a>
+                <a href="login.html" class="nav-link">LOGIN</a>
+                <a href="register.html" class="nav-link">REGISTER</a>
+            </td>
+        </tr>
+    </table>
+
+    <img src="revo 3.jpeg" alt="Revo" class="hero-img">
+
+    <p class="welcome-text">
+      <b>Welcome to <span>REVO</span> <br>
+      Discover the style of the 90s and <br>
+      modern fashion in one place.</b>
+    </p>
+
+    <div class="section-title">
+      <div class="lines"></div>
+      <h3>OUR COLLECTIONS</h3>
+      <div class="lines"></div>
+    </div>
+
+    <div class="collections-container">
+      <a href="shop.html?collection=90s" class="collection">
+        <img src="revo.jpeg" alt="90s">
+        <div class="text">
+          <h2>90'S COLLECTION</h2>
+          <p>EXPLORE THE 90'S STYLE</p>
+          <button>VIEW COLLECTION</button>
+        </div>
+      </a>
+      <a href="shop.html?collection=20s" class="collection">
+        <img src="revo.jpeg" alt="20s">
+        <div class="text">
+          <h2>20'S COLLECTION</h2>
+          <p>EXPLORE THE 20'S STYLE</p>
+          <button>VIEW COLLECTION</button>
+        </div>
+      </a>
+    </div>
+
+    <h4 class="slogan">Revo-Fashion that Connects two eras</h4>
+
+    <footer>
+      <h5>© 2026 Revo 90's. All Rights Reserved.</h5>
+    </footer>
+
+    <script>
+        // لو مسجل دخول يغير شكل الناف بار
+        window.onload = function() {
+            let currentUser = JSON.parse(localStorage.getItem("revoCurrentUser"));
+            let navContainer = document.getElementById("navContainer");
+            if(currentUser) {
+                navContainer.innerHTML = `
+                    <span style="color: #4b9b79; margin-right: 20px; font-weight:bold;">Welcome, ${currentUser.name}</span>
+                    <a href="home.html" class="nav-link active">HOME</a>
+                    <a href="shop.html" class="nav-link">SHOP</a>
+                    <a href="#" class="nav-link" onclick="logout()">LOGOUT</a>
+                `;
+            }
+        };
+
+        function logout() {
+            localStorage.removeItem("revoCurrentUser");
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

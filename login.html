@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>REVO 90s - Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #2e2e2e; background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('revo 3.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; padding-bottom: 50px; }
+        table.navbar { width: 100%; background-color: #121816; border-bottom: 2px solid #1f2a26; padding: 15px 40px; text-decoration: none; }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #78be68; text-decoration: none;}
+        a.nav-link { color: #a0a0a0; font-size: 13px; font-weight: 600; margin-left: 20px; letter-spacing: 1px; transition: color 0.3s ease; text-decoration: none;}
+        a.nav-link:hover, a.nav-link.active { color: #78be68; }
+        .main-wrapper { width: 100%; padding: 40px 20px; }
+        .login-card { width: 100%; max-width: 440px; margin: 40px auto 0 auto; background-color: #121816; border: 1px solid #1f2a26; border-top: 4px solid #78be68; border-radius: 12px; padding: 40px 35px; box-shadow: 0 15px 35px rgba(196, 189, 189, 0.6); animation: fadeInUp 0.6s ease-out forwards; }
+        .card-title { color: #ffffff; font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 8px; }
+        .card-subtitle { color: #85f0a0; font-size: 13px; text-align: center; margin-bottom: 25px; line-height: 1.5; }
+        #message-box { display: none; padding: 12px; border-radius: 6px; font-size: 13px; margin-bottom: 20px; text-align: center; font-weight: 600; transition: all 0.3s ease; }
+        .error-mode { background-color: rgba(235, 87, 87, 0.15); border: 1px solid #eb5757; color: #eb5757; }
+        .success-mode { background-color: rgba(120, 190, 104, 0.15); border: 1px solid #78be68; color: #78be68; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #a0a0a0; margin-bottom: 8px; }
+        input[type="email"], input[type="password"] { width: 100%; padding: 12px 14px; background-color: #0b0f0e; border: 1px solid #2a3833; border-radius: 6px; color: #ffffff; font-size: 16px; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+        input:focus { border-color: #75f359; box-shadow: 0 0 8px rgb(50, 228, 10); outline: none;}
+        .submit-btn { width: 100%; background-color: #78be68; color: #0b0f0e; padding: 14px; border: none; border-radius: 6px; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform:uppercase; cursor: pointer; margin-top: 10px; transition: 0.3s ease; }
+        .submit-btn:hover { background-color: #5ff1b9; }
+        .form-footer { text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #1f2a26; font-size: 13px; color: #8c9894; }
+        .form-footer a { color: #78be68; font-weight: 600; text-decoration: none;}
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+        .shake { animation: shake 0.4s ease-in-out; }
+    </style>
+    <script>
+        function validateAndLogin(event) {
+            if (event) event.preventDefault();
+            var email = document.getElementById("email").value.trim();
+            var password = document.getElementById("password").value.trim();
+            var msgBox = document.getElementById("message-box");
+            var card = document.querySelector(".login-card");
+            card.classList.remove("shake");
+
+            function showError(message) {
+                msgBox.className = "error-mode"; msgBox.innerHTML = message; msgBox.style.display = "block";
+                void card.offsetWidth; card.classList.add("shake");
+            }
+
+            if (email === "" || password === "") { showError("Please enter both email and password."); return; }
+
+            // سحب المستخدمين من قاعدة الأدمن
+            var usersList = JSON.parse(localStorage.getItem("revoUsers")) || [];
+
+            if (usersList.length === 0) { showError("No users found. Please register first."); return; }
+
+            var userFound = usersList.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+            if (userFound) {
+                // التأكد إن الأدمن مش عامله بلوك
+                if(userFound.status === "blocked") {
+                    showError("Your account has been blocked by the admin.");
+                    return;
+                }
+
+                msgBox.className = "success-mode";
+                msgBox.innerHTML = "Login successful! Welcome back, " + userFound.name + ".";
+                msgBox.style.display = "block";
+
+                // حفظ بيانات المستخدم الحالي
+                localStorage.setItem("revoCurrentUser", JSON.stringify(userFound));
+
+                setTimeout(function() { window.location.href = "home.html"; }, 1500);
+            } else {
+                showError("Invalid email or password.");
+            }
+        }
+    </script>
+</head>
+<body>
+    <table class="navbar">
+        <tr>
+            <td align="left"><a href="#" class="logo">REVO 90s</a></td>
+            <td align="right">
+                <a href="home.html" class="nav-link">HOME</a>
+                <a href="shop.html" class="nav-link">SHOP</a>
+                <a href="login.html" class="nav-link active">LOGIN</a>
+                <a href="register.html" class="nav-link">REGISTER</a>
+            </td>
+        </tr>
+    </table>
+
+    <div class="main-wrapper">
+        <div class="login-card">
+            <h1 class="card-title">Welcome Back</h1>
+            <p class="card-subtitle">Sign in to explore the ultimate 90s vintage collection.</p>
+            <div id="message-box"></div>
+            <form onsubmit="validateAndLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" />
+                </div>
+                <input type="submit" class="submit-btn" value="Sign In" />
+            </form>
+            <div class="form-footer">
+                Don't have an account? <a href="register.html">Create an account</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
